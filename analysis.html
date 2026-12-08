@@ -24,22 +24,29 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">8</span>Cutting analysis</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">The calculations size every load path in the machine and estimate the cycle time. Two conclusions came out of them: the mechanics have margin almost everywhere, and the cycle time is set by power.</p>
 <section>
-  <h2>Cutting forces</h2>
-  <p class="tbd">Text to come.</p>
+  <h2>Method</h2>
+  <p>Cutting loads come from the specific cutting energy of polyethylene. For a sharp carbide edge the calculations use <var>k</var><sub>c</sub>&nbsp;=&nbsp;100&nbsp;N/mm<sup>2</sup>, a textbook value that the first cutting trial will replace with a measured one. Each check follows the same pattern: given, find, solution, verdict. The full set is in the v4 calculations report (Section&nbsp;17).</p>
 </section>
 <section>
-  <h2>Spindle power</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Method</th><th scope="col">Power</th><th scope="col">Force</th><th scope="col">Cycle</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
+  <h2>Load checks</h2>
+  <div class="tablewrap"><table><caption>Table 8.1: Summary of the v4 checks (5 November 2026).</caption><thead><tr><th scope="col">Check</th><th scope="col">Value</th><th scope="col">Limit</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Ring torque demand</td><td>0.20&nbsp;N&middot;m</td><td>0.51&nbsp;N&middot;m</td><td>pass, 2.6&times;</td></tr><tr><td>Gear root stress, running</td><td>0.7&nbsp;MPa</td><td>10&nbsp;MPa</td><td>pass</td></tr><tr><td>Ring belt load per tooth</td><td>2.1&nbsp;N</td><td>6.2&nbsp;N tested</td><td>pass</td></tr><tr><td>Cable deflection at the cut</td><td>&le;&nbsp;0.031&nbsp;mm</td><td></td><td>pass</td></tr><tr><td>Vise clamp force</td><td>190&nbsp;N by hand, 220&nbsp;N by motor</td><td>&ge;&nbsp;190&nbsp;N</td><td>pass</td></tr><tr><td>Lead-screw torque</td><td>64&nbsp;N&middot;mm</td><td>160&nbsp;N&middot;mm</td><td>pass, 40%</td></tr><tr><td>Rotating imbalance torque</td><td>0.066&nbsp;N&middot;m</td><td></td><td>no counterweight needed</td></tr><tr><td>Power</td><td>109&nbsp;W typical, 206&nbsp;W peak</td><td>500&nbsp;W</td><td>pass</td></tr><tr><td>Remaining-wall tolerance</td><td>0.15&ndash;0.25&nbsp;mm (RSS)</td><td>0.127&nbsp;mm</td><td>fails without a surface reference</td></tr></tbody></table></div>
 </section>
 <section>
-  <h2>Clamp loads</h2>
-  <p class="tbd">Text to come.</p>
+  <h2>Holding 5 mil</h2>
+  <p>Adding up the play in the printed parts, the bearings, the cable sag and the clamp squeeze gives a remaining-wall error of 0.15&ndash;0.25&nbsp;mm if the depth is set from the machine frame. That is outside the 0.127&nbsp;mm tolerance. Referencing the depth to the cable surface with the follower shoe removes most of those terms, which is why the shoe is in the design. GDMS has since said that a uniform cut matters more than the exact depth, so the trials measure the spread of the remaining wall first.</p>
 </section>
 <section>
-  <h2>Finite element analysis</h2>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: FEA results</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Cycle time is a power problem</h2>
+  <p>Any chip-making cutter has to spend <var>E</var>&nbsp;=&nbsp;<var>k</var><sub>c</sub><var>V</var>, about 23&nbsp;kJ for the worst case. To finish in 20 minutes the cut needs roughly 19&nbsp;W at <var>k</var><sub>c</sub>&nbsp;=&nbsp;100. The original JGA25 ring motor delivers about 1.1&nbsp;W to the ring at 21&nbsp;rpm. More passes, deeper passes or more inserts all spend the same energy, so none of them helps unless the power goes up.</p>
+  <div class="tablewrap"><table><caption>Table 8.2: Ring-drive options for the full strip (insert cutter).</caption><thead><tr><th scope="col">Option</th><th scope="col">Ring power</th><th scope="col">Cycle at <var>k</var><sub>c</sub> 50 / 100 / 150</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>JGA25 at 21&nbsp;rpm, 0.5&nbsp;mm passes</td><td>1.1&nbsp;W</td><td>5.6 / 6.4 / 9.1&nbsp;h</td><td>too slow</td></tr><tr><td>Stronger gearmotor at 90&nbsp;rpm</td><td>4.8&nbsp;W</td><td>46 / 85 / 125&nbsp;min</td><td>not enough</td></tr><tr><td>High torque: 120&nbsp;rpm, 1.6&nbsp;N&middot;m</td><td>20&nbsp;W</td><td>19 / 25 / 34&nbsp;min</td><td>overloads belt and gears</td></tr><tr><td>Fast ring: 300&nbsp;rpm, 0.9&nbsp;N&middot;m</td><td>28&nbsp;W</td><td>12 / 18 / 25&nbsp;min</td><td>recommended</td></tr></tbody></table></div>
+  <p>The fast-ring option gets its power from speed rather than torque. The ring torque stays near 0.9&nbsp;N&middot;m, close to today&rsquo;s 0.54&nbsp;N&middot;m, so the printed ring, pinions and belt see the loads they were designed for. At 300&nbsp;rpm the printed pinion root stress is 5.2&nbsp;MPa (safety factor 1.9 on PETG), and the belt needs to go from 6&nbsp;mm to 9&nbsp;mm wide.</p>
+</section>
+<section>
+  <h2>Cutting methods compared</h2>
+  <div class="tablewrap"><table><caption>Table 8.3: Cutting methods at the worst case (2&nbsp;in cable, 12.7&nbsp;mm removed, 152.4&nbsp;mm long).</caption><thead><tr><th scope="col">Method</th><th scope="col">Power</th><th scope="col">Cutting force</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>Carbide insert, helical peel</td><td>set by the ring</td><td>&asymp;&nbsp;37&nbsp;N at 2&nbsp;mm depth</td><td>selected (24 Nov)</td></tr><tr><td>Abrasive wheel on a swing arm</td><td>spindle, about 100&nbsp;W</td><td>3&ndash;8&nbsp;N</td><td>v4 module B; heat and dust</td></tr><tr><td>&Oslash;4&nbsp;mm burr at 20&thinsp;000&nbsp;rpm</td><td>62&nbsp;W</td><td>14.7&nbsp;N</td><td>needs wires on the ring</td></tr><tr><td>Skiving blade, full depth in one pass</td><td>&mdash;</td><td>508&nbsp;N</td><td>rejected: crushes the jacket</td></tr></tbody></table></div>
+  <p>The spindle options put a powered motor on a ring that has to turn hundreds of times in one direction, and an abrasive wheel at 20&nbsp;m/s melts XLPE and leaves a dusty, scalloped surface. That works against the uniform cut GDMS asked for, and it is why the design moved to the insert in November.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="firmware.html"><span class="pl">Previous</span>Firmware</a><a class="next" href="manufacturing.html"><span class="pl">Next</span>Manufacturing</a></nav>
 </main>

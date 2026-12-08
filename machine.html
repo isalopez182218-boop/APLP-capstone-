@@ -24,14 +24,24 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">2</span>The machine</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">The machine is a short frame that clamps the cable at both ends and carries a C-shaped ring gear between them. The ring turns a carbide insert around the cable while a lead screw moves it along, so the insulation comes off as one helical strip.</p>
 <section>
-  <h2>Overview</h2>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: the machine on a cable</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Layout</h2>
+  <figure class="wide"><img class="zoom" src="assets/fig/v4-iso.jpg" alt="Fusion 360 render of the full APLP machine: grey frame, two end vises, carriage with a blue ring housing and an orange ring gear on two steel rods." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 2.1:</span> Full machine, Fusion 360 model v4 (5 November 2026). Vises at both ends, the carriage on two &Oslash;12&nbsp;mm rods, the open ring and its drive motor in the middle.</figcaption></figure>
+  <p>The design grew out of the pipe saddle machine, a tool welders clamp onto pipe to orbit a cutting torch around it. Scaled down to cable size and fitted with a cutter in place of the torch, it already does most of what the APLP needs. The current machine has five main assemblies:</p>
+  <dl class="parts"><dt>Frame and vises</dt><dd>Two end plates joined by two &Oslash;12&nbsp;mm steel rods. Each plate carries a self-centring vise with two 90&deg; V-jaws on a left- and right-hand screw, so the cable stays on the machine axis at any diameter.</dd><dt>Carriage</dt><dd>A back plate on four LM12UU linear bearings, moved along the rods by a Tr8&times;2 lead screw and a NEMA&nbsp;17 stepper.</dd><dt>Ring drive</dt><dd>An open ring gear (72-tooth form, 58&nbsp;mm mouth) held by five pairs of V-rollers and driven through two belt-linked 14-tooth pinions. The mouth lets the machine drop onto a cable from the side.</dd><dt>Cutting head</dt><dd>Three stations bolted to the ring: a carbide insert with a follower shoe at 12 o&rsquo;clock and two spring rollers that centre the cable at 4 and 8 o&rsquo;clock.</dd><dt>Controller</dt><dd>An ESP32 that runs the ring motor and the feed stepper together, so the feed per ring turn stays constant.</dd></dl>
 </section>
 <section>
-  <h2>General arrangement</h2>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Drawing: front and side views</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Size and mass</h2>
+  <p>The v4 model with all bought parts measures about 154&nbsp;&times;&nbsp;152&nbsp;&times;&nbsp;306&nbsp;mm and weighs about 2.8&nbsp;kg, well under the 9&nbsp;kg limit. It is still a millimetre or two over the 6&nbsp;&times;&nbsp;6&nbsp;&times;&nbsp;12&nbsp;in box in two directions, which the next revision has to close. The 42 printed pieces come to 1.12&nbsp;kg if printed solid, less at 40% infill.</p>
+  <div class="figrow"><figure><img class="zoom" src="assets/fig/v4-side.jpg" alt="Side view render of the APLP frame with the carriage between the two end plates." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 2.2:</span> Side view of v4. The carriage travels between the two vise plates.</figcaption></figure><figure><img class="zoom" src="assets/fig/v4-vise.jpg" alt="Close-up render of a V-jaw vise on the end plate of the APLP frame." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 2.3:</span> Vise A: two V-jaws close together on one screw, so the cable is always centred.</figcaption></figure></div>
+</section>
+<section>
+  <h2>Cutting head</h2>
+  <p>The cutting head (internally &ldquo;Mech&nbsp;7&rdquo;) borrows from hand cable-peeling tools such as the Hivotec CP90 and Jonard UTST-1860: rollers centre the tool on the cable and an insert peels a spiral. Nothing on the ring is powered. A 6&nbsp;in peel takes about 381 ring turns in one direction, so a wire to the ring would wrap itself around the cable.</p>
+  <div class="figrow"><figure><img class="zoom" src="assets/fig/mech7-iso.jpg" alt="Render of the cutting head: an orange ring gear carrying an insert station at the top and two roller stations lower down, around a cable." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 2.4:</span> Cutting head on the ring, iso view. Version&nbsp;3 after the slimming pass, closed on a 29.5&nbsp;mm practice cable.</figcaption></figure><figure><img class="zoom" src="assets/fig/mech7-front.jpg" alt="Front view render of the cutting head with three stations around the cable." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 2.5:</span> Front view. The insert sits at 12 o&rsquo;clock; the rollers press the cable up against its follower shoe.</figcaption></figure></div>
+  <div class="tablewrap"><table><caption>Table 2.1: Fit checks on the cutting head (version&nbsp;3, 24 November) for 19, 29.5 and 51&nbsp;mm cable.</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Roller force on the cable</td><td>38.5&ndash;39.3&nbsp;N each</td></tr><tr><td>Rotating radius</td><td>74.0&nbsp;mm against a 75.2&nbsp;mm limit</td></tr><tr><td>Axial reach</td><td>51&nbsp;mm against a 55&nbsp;mm limit</td></tr><tr><td>Thinnest printed wall</td><td>1.00&nbsp;mm</td></tr><tr><td>Rotating mass</td><td>257&nbsp;g solid, about 236&nbsp;g printed</td></tr></tbody></table></div>
+  <p>One limit came out of these checks: on the smallest 19&nbsp;mm cable the shoe radius allows only 2.5&nbsp;mm of removal. Lower roller stations would also need a stiffer spring.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="problem.html"><span class="pl">Previous</span>The problem</a><a class="next" href="principles.html"><span class="pl">Next</span>Mechanical principles</a></nav>
 </main>
@@ -41,5 +51,6 @@
   <p>Automated Power Line Peeler &middot; ME 473 Capstone, Grove School of Engineering, City College of New York. Sponsored by General Dynamics Mission Systems.</p>
 </footer>
 
+<script src="zoom.js" defer></script>
 </body>
 </html>

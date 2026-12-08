@@ -474,3 +474,6 @@ dialog#lightbox form { text-align: right; margin-bottom: .5rem; }
 .ph-grid figure.photo.tall img { aspect-ratio: 3 / 4; }
 @media (min-width: 640px) { .ph-grid figure.photo.span { grid-column: 1 / -1; } .ph-grid figure.photo.span img { aspect-ratio: 3 / 2; object-position: 50% 65%; } }
 dialog#lightbox button { font: inherit; background: none; border: 1px solid var(--ink); padding: .2rem .7rem; cursor: pointer; }
+@media (max-width: 560px) { .eq { white-space: normal; padding: 0 2.25rem 0 0; } }
+.svgwrap { overflow-x: auto; }
+figure.narrow img { max-height: 30rem; object-fit: contain; }

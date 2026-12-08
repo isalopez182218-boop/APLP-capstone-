@@ -24,23 +24,28 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">6</span>Electronics</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">The bench rig runs on a 12&nbsp;V supply, one ESP32 board and two motor drivers. The full machine adds a battery, more drivers and a set of sensors.</p>
 <section>
   <h2>Power</h2>
-  <p class="tbd">Text to come.</p>
+  <p>The bench rig uses a 12&nbsp;V, 5&nbsp;A supply through an inline fuse and a normally closed emergency stop. Motor power runs on 18&nbsp;AWG wire to screw terminals, never through the breadboard. If only a 24&nbsp;V supply is available, the firmware caps the ring duty at 40% to protect the 12&nbsp;V motor.</p>
+  <p>For the full machine the v4 calculations give about 109&nbsp;W typical and 206&nbsp;W peak, well inside the 500&nbsp;W limit. One worst-case cycle needs about 135&nbsp;Wh, which is more than a six-cell 5&nbsp;Ah pack holds, so a bench supply stays in the plan until the cycle gets shorter.</p>
 </section>
 <section>
   <h2>Controller</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="photo"><img class="zoom" src="assets/photos/elec-stepper.jpg" alt="NEMA 17 stepper on a black bracket with the breadboard controller behind it" loading="lazy" decoding="async"><figcaption>Feed stepper with the breadboard controller behind it.</figcaption></figure><figure class="photo"><img class="zoom" src="assets/photos/elec-driver.jpg" alt="Small DRV8825 stepper driver board held between two fingers" loading="lazy" decoding="async"><figcaption>DRV8825 stepper driver for the feed axis.</figcaption></figure><figure class="photo span"><img class="zoom" src="assets/photos/elec-motors.jpg" alt="Three small DC motors salvaged from printers, laid on a workbench" loading="lazy" decoding="async"><figcaption>DC motors salvaged from old printers, tried for the ring drive.</figcaption></figure></div>
-</section>
-<section>
-  <h2>Sensors</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Measures</th><th scope="col">Part</th><th scope="col">Used for</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
+  <p>An ESP32 DevKit runs both motors. The ring motor is driven by a BTS7960 H-bridge, the feed stepper by a pin-compatible A4988 or DRV8825 carrier at 1/16 step. The DRV8825 reference voltage is set to 0.6&nbsp;V for a 1.2&nbsp;A coil current.</p>
+  <div class="figrow"><figure><img class="zoom" src="assets/photos/elec-stepper.jpg" alt="NEMA 17 stepper on a black bracket with the breadboard controller behind it" loading="lazy" decoding="async"><figcaption><span class="fig">Figure 6.1:</span> Feed stepper with the breadboard controller behind it.</figcaption></figure><figure><img class="zoom" src="assets/photos/elec-driver.jpg" alt="Small DRV8825 stepper driver board held between two fingers" loading="lazy" decoding="async"><figcaption><span class="fig">Figure 6.2:</span> DRV8825 stepper driver for the feed axis.</figcaption></figure></div>
+  <div class="tablewrap"><table><caption>Table 6.1: Bench-rig pin map.</caption><thead><tr><th scope="col">ESP32 pin</th><th scope="col">Connected to</th><th scope="col">Job</th></tr></thead><tbody><tr><td>D16, D17</td><td>BTS7960 RPWM, LPWM</td><td>ring forward and reverse, 20&nbsp;kHz PWM</td></tr><tr><td>D25</td><td>driver ENABLE (10&nbsp;k&Omega; pull-up)</td><td>feed off at boot</td></tr><tr><td>D26, D27</td><td>driver STEP, DIR</td><td>feed</td></tr><tr><td>D23, BOOT</td><td>push buttons to ground</td><td>stop everything</td></tr></tbody></table></div>
 </section>
 <section>
   <h2>Wiring</h2>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: wiring diagram</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <figure class="wide"><img class="zoom" src="assets/fig/rig-wiring.png" alt="Wiring diagram of the bench rig electronics." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 6.3:</span> Bench-rig wiring: ESP32, BTS7960 for the ring motor, stepper driver for the feed, 12&nbsp;V supply through the fuse and E-stop. Thick lines carry motor power.</figcaption></figure>
+  <figure class="wide"><img class="zoom" src="assets/fig/feed-wiring.png" alt="Wiring diagram of the feed stepper test with a DRV8825 driver." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 6.4:</span> Feed-axis test wiring with the DRV8825 driver and a lab supply.</figcaption></figure>
+</section>
+<section>
+  <h2>Sensors planned</h2>
+  <p>Prototype&nbsp;1 has no sensors. The full machine is planned with the set below.</p>
+  <div class="tablewrap"><table><caption>Table 6.2: Sensors planned for the full machine.</caption><thead><tr><th scope="col">Measures</th><th scope="col">Part</th><th scope="col">Used for</th></tr></thead><tbody><tr><td>Ring home</td><td>Hall sensor and magnet</td><td>line the gap up with the mouth</td></tr><tr><td>Ring angle</td><td>motor encoder</td><td>speed and position</td></tr><tr><td>Carriage ends</td><td>limit switches</td><td>HOME and FAR stops</td></tr><tr><td>Vise open</td><td>switch per vise</td><td>safe release</td></tr><tr><td>Grip force</td><td>motor current</td><td>stop the jaws at the set grip</td></tr><tr><td>Cut depth</td><td>Hall sensor on the follower shoe</td><td>depth check during the pass</td></tr></tbody></table></div>
+  <figure><img class="zoom" src="assets/photos/elec-motors.jpg" alt="Three small DC motors salvaged from printers, laid on a workbench" loading="lazy" decoding="async"><figcaption><span class="fig">Figure 6.5:</span> DC motors salvaged from old printers, tried for the ring drive before the 37&nbsp;mm gearmotor was chosen.</figcaption></figure>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="control.html"><span class="pl">Previous</span>Control</a><a class="next" href="firmware.html"><span class="pl">Next</span>Firmware</a></nav>
 </main>

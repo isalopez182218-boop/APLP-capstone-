@@ -24,41 +24,39 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">3</span>Mechanical principles</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">Each job the machine does is handled by its own mechanism. This section takes them in the order the cable meets them.</p>
 <section>
   <h2>Ring drive</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: ring gear and pinions</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <p>The ring gear has a 13-tooth (65&deg;) gap so it can drop over a cable. A gap in a gear means a single pinion would lose mesh for part of every turn. Two 14-tooth pinions set 90.9&deg; apart solve that: the gap can never sit under both at once, and while it passes one pinion the other keeps driving. A GT2 belt over three 16-tooth pulleys links the two pinions to the motor, so the idle pinion keeps turning in step and re-enters the teeth cleanly. The ring turns 72/14 = 5.14 times slower than the pinions, so with the bench-rig motor at full speed</p>
+  <p class="eq"><var>n</var><sub>ring</sub> = 200&nbsp;rpm / 5.14 &asymp; 39&nbsp;rpm<span class="eqno">(1)</span></p>
+  <div class="figrow"><figure><img class="zoom" src="assets/fig/belt-rear.png" alt="Schematic of the belt loop behind the back plate, over three pulleys and an idler." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.1:</span> Belt path seen from behind the back plate: motor pulley, both pinion pulleys and a sliding idler for tension.</figcaption></figure><figure><img class="zoom" src="assets/fig/v4-ring-rear.jpg" alt="Render of the back of the carriage showing the ring housing, belt and motor." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.2:</span> Rear of the v4 carriage with the ring housing, belt and drive motor.</figcaption></figure></div>
+</section>
+<section>
+  <h2>Ring support</h2>
+  <p>The pinions only drive the ring; they do not hold it. A V-shaped rib on the back of the ring runs between five pairs of V623 rollers. The inner roller of each pair sits on an eccentric bushing, and turning the bushing sets the preload until the ring has no shake. A check over a full turn in half-degree steps showed that at least three of the five roller pairs always pinch the rib, and that no angle leaves both pinions out of mesh. Each pinion is out of mesh for 56.5&deg; per turn.</p>
+  <figure class="wide"><img class="zoom" src="assets/fig/mesh-check.png" alt="Chart of pinion mesh and roller support against ring angle over 360 degrees." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.3:</span> Mesh and support over one full ring turn. Top: which pinion is in mesh. Bottom: how many roller pairs hold the rib.</figcaption></figure>
 </section>
 <section>
   <h2>Axial feed</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: ball-screw stage</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <p>The carriage rides on two &Oslash;12&nbsp;mm rods in LM12UU bearings and is moved by a Tr8&times;2 lead screw, 2&nbsp;mm per turn. At 1/16 microstepping that is 1&thinsp;600 steps per millimetre. The screw is self-locking, so the cutting force cannot back-drive the carriage. The controller ties the feed to the ring speed: 0.4&nbsp;mm of travel per ring turn, which sets the pitch of the helical cut.</p>
 </section>
 <section>
-  <h2>Cutter</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: cutter head</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Cutter and depth datum</h2>
+  <p>The tool is an RCGT&nbsp;0602 round carbide insert (3&nbsp;mm nose radius) on an MGN7 slide. A follower shoe next to the insert rides on the uncut cable surface, so the depth of cut is measured from the cable itself and never from where the slide thinks it is. This matters because the cable bends and the clamps squeeze it by more than 5&nbsp;mil. Depth is set by a thumbwheel in 0.05&nbsp;mm clicks.</p>
+  <div class="figrow"><figure><img class="zoom" src="assets/fig/insert-tip.jpg" alt="Render close-up of a round carbide insert in its holder next to a follower shoe." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.4:</span> Insert station close-up: carbide insert, holder and the follower shoe beside it.</figcaption></figure><figure><img class="zoom" src="assets/fig/insert-on-ring.jpg" alt="Render of an insert tool module mounted on the orange ring gear." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.5:</span> An earlier insert module on the 12 o&rsquo;clock station of the v4 ring.</figcaption></figure></div>
 </section>
 <section>
-  <h2>Depth datum</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: follower wheel</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Centring at the cut</h2>
+  <p>Between the end clamps the cable can bow away from the tool. Two spring rollers on the ring, at 4 and 8 o&rsquo;clock, press the cable up against the shoe at about 39&nbsp;N each. To load a cable the operator backs off two thumb screws and swings the roller arms open.</p>
+  <figure class="wide"><img class="zoom" src="assets/fig/roller-fbd.png" alt="Free-body diagrams of the spring-loaded rollers and the cable at the cutting plane." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 3.6:</span> Free-body diagrams from the roller study: one roller unit and the forces on the cable at the cut plane. This version sets the spring with a small motor, which is planned for spring 2027; the prototype uses thumb screws.</figcaption></figure>
 </section>
 <section>
-  <h2>Clamping and centring</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: chuck and hinged gate</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
-</section>
-<section>
-  <h2>Cable support at the cut</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: roller layout</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Clamping</h2>
+  <p>Each end plate carries a vise with two 90&deg; V-jaws on an M6&times;0.75 screw with left- and right-hand threads, so both jaws move toward the axis together. On a horizontal cable each vise needs about 190&nbsp;N of grip. On a vertical cable, where it also carries the machine, the estimate is about 600&nbsp;N. The prototype vises are turned with a 3&nbsp;mm hex key; small N20 gearmotors will turn them later.</p>
 </section>
 <section>
   <h2>Chip removal</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box"><span>Figure: chip shroud</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <p>The chip deflector is built into the insert clamp block and sends the strip out through the mouth of the ring. Where the chips actually go will be checked in the first cutting trial.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="machine.html"><span class="pl">Previous</span>The machine</a><a class="next" href="cycle.html"><span class="pl">Next</span>One peeling cycle</a></nav>
 </main>
@@ -68,5 +66,6 @@
   <p>Automated Power Line Peeler &middot; ME 473 Capstone, Grove School of Engineering, City College of New York. Sponsored by General Dynamics Mission Systems.</p>
 </footer>
 
+<script src="zoom.js" defer></script>
 </body>
 </html>

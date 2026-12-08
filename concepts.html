@@ -24,14 +24,24 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">13</span>Concepts considered</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">We scored the concepts in a weighted trade study twice: once with the sponsor&rsquo;s priorities for the final product, and once with prototype risk and ease of manufacture weighted highest. The full matrix is in Section&nbsp;15.</p>
 <section>
-  <h2>Concept list</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Concept</th><th scope="col">Idea</th><th scope="col">Status</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
+  <h2>Concepts and where each one ended up</h2>
+  <div class="tablewrap"><table class="concepts"><caption>Table 13.1: Concepts considered.</caption><thead><tr><th scope="col"></th><th scope="col">Idea</th><th scope="col">Status</th></tr></thead><tbody><tr><td>A</td><td>split ring-gear lathe that closes around the cable</td><td>merged into E and F</td></tr><tr><td>B</td><td>three skewed rollers that crawl along the cable in a helix</td><td>dropped</td></tr><tr><td>B2</td><td>opposed V-jaw carrier with a radial slide and spindle</td><td>dropped</td></tr><tr><td>C</td><td>band or chain crawler based on the pipe saddle machine</td><td>merged into E and F</td></tr><tr><td>D</td><td>&ldquo;pencil sharpener&rdquo; die with four fixed blades</td><td>rejected: needs 1&thinsp;274&nbsp;N of thrust, rollers give 630&nbsp;N</td></tr><tr><td>E</td><td>open-mouth saddle with a swing-arm cutter (Rev&nbsp;D)</td><td>parts carried into F</td></tr><tr><td>F</td><td>open saddle with end clamps (v3, v4)</td><td>basis of the prototype</td></tr><tr><td>G</td><td>ring-mounted clamp plus inchworm feed</td><td>planned upgrade</td></tr><tr><td>H</td><td>C-ring with a fixed insert and spring rollers</td><td>became the Mech&nbsp;7 head</td></tr></tbody></table></div>
 </section>
 <section>
-  <h2>Trade study</h2>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: trade study scores</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Steady-rest cutter</h2>
+  <p>One idea was to centre the cable at the cut with rollers, like the steady rest on a lathe. Two fixed rollers and the tool would locate a cable of one size, but not across the whole range. The recommendation was three self-centring rollers, or two spring rollers pressing the cable against the tool&rsquo;s shoe. The second version is what the cutting head uses.</p>
+  <figure class="wide"><img class="zoom" src="assets/fig/steady-rest.png" alt="Sketch comparing fixed-jaw and self-centring roller layouts around a cable." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 13.1:</span> Steady-rest options: fixed jaws at 4 and 8 o&rsquo;clock (left) against three self-centring rollers (right).</figcaption></figure>
+</section>
+<section>
+  <h2>Crawler</h2>
+  <p>A crawler would grip the cable with sprung wheels and drive itself along, measuring travel with an idler and encoder. It would remove the length limit of a fixed frame. Traction is the problem: the thrust comes from friction under the wheels, the same limit that ruled out concept&nbsp;D. It stays a direction for the full machine.</p>
+  <figure class="wide"><img class="zoom" src="assets/fig/crawler.png" alt="Schematic of a crawler carrying the C-ring module along a cable." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 13.2:</span> Crawler direction: the C-ring module between sprung drive wheels and centring rollers.</figcaption></figure>
+</section>
+<section>
+  <h2>Ideas we turned down</h2>
+  <p>Pneumatic and hydraulic clamps were rejected on 31 October: they need a compressor or pump that will not fit in the envelope, and the screw vises already give the required grip. Air may still come back as a small chip blower. A tubing-cutter wheel was also evaluated on the C-ring. Its roller geometry and depth stop were kept, but a wheel only scores the jacket, so the insert does the peeling.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="legacy.html"><span class="pl">Previous</span>Legacy models</a><a class="next" href="nature.html"><span class="pl">Next</span>Precedents from nature</a></nav>
 </main>
@@ -41,5 +51,6 @@
   <p>Automated Power Line Peeler &middot; ME 473 Capstone, Grove School of Engineering, City College of New York. Sponsored by General Dynamics Mission Systems.</p>
 </footer>
 
+<script src="zoom.js" defer></script>
 </body>
 </html>

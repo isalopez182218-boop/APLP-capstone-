@@ -24,16 +24,22 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">5</span>Control</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">The prototype runs open loop from serial commands. The full machine adds closed loops on every axis and a supervisory state machine that refuses any move that could jam the ring or crush the jacket.</p>
 <section>
-  <h2>State machine</h2>
-  <p class="tbd">Text to come.</p>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: state machine</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Prototype control</h2>
+  <p>On the bench rig one ESP32 drives two axes. The ring motor runs at a set duty through an H-bridge, with a soft start. The feed stepper follows it: given a measured ring speed, the controller steps the carriage at 0.4&nbsp;mm per ring turn. A <code>cut</code> command starts the ring, waits two seconds, feeds the requested length and stops both. Soft limits on the carriage, a duty ceiling for each supply voltage and two stop buttons are the only protection. There are no sensors on prototype&nbsp;1, on purpose: the first job is to show the ring and the feed working together.</p>
 </section>
 <section>
-  <h2>Control loops</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Drive</th><th scope="col">Job</th><th scope="col">Loop</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
-  <div class="ph-grid"><figure class="ph"><div class="ph-box ph-wide"><span>Figure: control loops</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Full-machine control</h2>
+  <p>The control design for the full machine covers the two vises, the feed and the ring. Each axis has its own loop, and the supervisor only lets a pass start once both vises report grip.</p>
+  <div class="tablewrap"><table><caption>Table 5.1: Axes, motors and feedback planned for the full machine.</caption><thead><tr><th scope="col">Axis</th><th scope="col">Motor</th><th scope="col">Driver</th><th scope="col">Feedback</th></tr></thead><tbody><tr><td>Ring</td><td>DC gearmotor with Hall encoder</td><td>DRV8874, hardware current limit</td><td>encoder, Hall HOME sensor, overtravel switch</td></tr><tr><td>Feed</td><td>NEMA&nbsp;17 stepper</td><td>TMC2209, 1/16 step</td><td>HOME and FAR switches, stall detection</td></tr><tr><td>Vise A, vise B</td><td>N20 gearmotor, 298&nbsp;:&nbsp;1, with encoder</td><td>DRV8874 each</td><td>encoder, OPEN switch, motor current</td></tr></tbody></table></div>
+  <p>The current limits are set in the driver hardware, so a software fault cannot exceed them. The ring limit keeps the printed pinion below its tooth-stress limit, and the vise limit keeps the jaws from crushing the jacket.</p>
+  <figure class="wide"><img class="zoom" src="assets/fig/v4-states.png" alt="State machine diagram of the planned controller." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 5.1:</span> Supervisor states for one cutting pass, from IDLE through CLAMP, CUT and RETURN to RELEASE, with the fault paths.</figcaption></figure>
+  <figure class="wide"><img class="zoom" src="assets/fig/v4-loops.png" alt="Block diagram of the control loops for ring, feed and vises." loading="lazy" decoding="async"><figcaption><span class="fig">Figure 5.2:</span> One control loop per drive. Solid lines are commands, dashed lines feedback.</figcaption></figure>
+</section>
+<section>
+  <h2>Working on any cable size</h2>
+  <p>Two features let the full machine handle the whole 19&ndash;51&nbsp;mm range without a setting from the operator. The self-centring vises put every cable on the same axis, and the follower shoe makes the depth relative to the real surface. Motorised rollers and a depth sensor on the shoe are planned for spring 2027.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="cycle.html"><span class="pl">Previous</span>One peeling cycle</a><a class="next" href="electronics.html"><span class="pl">Next</span>Electronics</a></nav>
 </main>
@@ -43,5 +49,6 @@
   <p>Automated Power Line Peeler &middot; ME 473 Capstone, Grove School of Engineering, City College of New York. Sponsored by General Dynamics Mission Systems.</p>
 </footer>
 
+<script src="zoom.js" defer></script>
 </body>
 </html>

@@ -24,18 +24,22 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">10</span>Bench tests</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">Testing so far has covered how the insulation cuts, how the printed parts fit, and whether each motor and driver behaves on its own. Cutting trials on the assembled rig come next.</p>
 <section>
-  <h2>Test plan</h2>
-  <p class="tbd">Text to come.</p>
+  <h2>First cutting tests</h2>
+  <p>On 15 October we tried a Dremel and a bench sander on a sample cable. Both cut the jacket without melting it, though both needed hand force to keep cutting. In Test&nbsp;3 we turned a 7.21&nbsp;mm cable under a Dremel abrasive wheel at 5&nbsp;s per revolution while feeding it 125&nbsp;mm in 30&nbsp;s.</p>
+  <p>The result was a clean helical groove with a 20.8&nbsp;mm pitch, six turns long. The groove was about 1.1&nbsp;mm wide, so it touched only 5% of the surface. Clearing the whole surface at the same settings would take about 114 revolutions, or 9.5 minutes. That showed early on that a helical path works and that the feed per turn has to be small.</p>
 </section>
 <section>
-  <h2>Results</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Test</th><th scope="col">Cable</th><th scope="col">Depth</th><th scope="col">Time</th><th scope="col">Result</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
+  <h2>Fit and motion tests</h2>
+  <div class="tablewrap"><table><caption>Table 10.1: Tests completed on parts and drives.</caption><thead><tr><th scope="col">Test</th><th scope="col">What it showed</th></tr></thead><tbody><tr><td>Fit coupons</td><td>bore sizes for 685 and 608 bearings, &Oslash;5&nbsp;mm shafts and heat-set inserts on the P2S</td></tr><tr><td>Ring motion demo</td><td>the open ring turns through the gap on two belt-linked pinions without losing step</td></tr><tr><td>Single-motor bench</td><td>each gearmotor and driver run alone from an Arduino Mega before going on the ESP32</td></tr><tr><td>Feed bring-up</td><td>NEMA&nbsp;17 on a DRV8825 at 1.2&nbsp;A from a current-limited lab supply</td></tr></tbody></table></div>
+  <figure class="span"><img class="zoom" src="assets/photos/tests-bench.jpg" alt="Lab bench with power supplies, an oscilloscope and a breadboard wired to a motor" loading="lazy" decoding="async"><figcaption><span class="fig">Figure 10.1:</span> Electronics bench used to bring up the motor drivers.</figcaption></figure>
 </section>
 <section>
-  <h2>Photos</h2>
-  <div class="ph-grid"><figure class="photo"><img class="zoom" src="assets/photos/tests-bench.jpg" alt="Lab bench with power supplies, an oscilloscope and a breadboard wired to a motor" loading="lazy" decoding="async"><figcaption>Electronics bench used to bring up the motor drivers.</figcaption></figure><figure class="ph"><div class="ph-box"><span>Photo: cut sample</span></div><figcaption><span class="tbd">Caption to come.</span></figcaption></figure></div>
+  <h2>Trial plan</h2>
+  <p>The cutting trials run on 15&nbsp;kV URD practice cable (29.5&nbsp;mm outside diameter), after dry runs on PEX pipe to check centring and the chip path.</p>
+  <div class="tablewrap"><table><caption>Table 10.2: Cutting trials.</caption><thead><tr><th scope="col">Trial</th><th scope="col">What</th><th scope="col">Measured</th></tr></thead><tbody><tr><td>Dry run</td><td>ring and feed on PEX pipe, no cut</td><td>centring, rubbing, chip path</td></tr><tr><td>1</td><td>0.5&nbsp;mm scoring pass</td><td>cut quality, motor current</td></tr><tr><td>2</td><td>depth series: 0.25, 0.5, 0.75&nbsp;mm</td><td>real cutting force, to replace <var>k</var><sub>c</sub>&nbsp;=&nbsp;100</td></tr><tr><td>3</td><td>one full 6&nbsp;in pass, timed</td><td>cycle time, current log</td></tr></tbody></table></div>
+  <p>After each cut the remaining insulation is measured at eight points around and along the strip. The spread of those readings is the main result, since uniformity matters more to the sponsor than absolute depth.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="manufacturing.html"><span class="pl">Previous</span>Manufacturing</a><a class="next" href="prototype.html"><span class="pl">Next</span>Prototype</a></nav>
 </main>

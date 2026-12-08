@@ -24,14 +24,19 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">7</span>Firmware</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">The bench-rig firmware is a single Arduino sketch for the ESP32. It is driven by short text commands over USB, which makes every test repeatable and easy to log.</p>
 <section>
   <h2>Structure</h2>
-  <p class="tbd">Text to come.</p>
+  <p>The sketch has three parts: a command parser, a ring channel and a feed channel. The ring channel ramps the H-bridge duty at 40% per second toward the commanded value. The feed channel generates step pulses for a target position and enforces the soft limits. A small state machine (IDLE, SPIN-UP, CUT) links the two during a cutting pass. Pressing either stop button or typing <code>s</code> drops both channels to zero.</p>
 </section>
 <section>
-  <h2>Source code</h2>
-  <p class="tbd">Text to come.</p>
+  <h2>Commands</h2>
+  <div class="tablewrap"><table class="firmware"><caption>Table 7.1: Serial commands, 115&thinsp;200&nbsp;baud.</caption><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>vs 12</code></td><td>tell the board the supply voltage; sets the duty ceiling</td></tr><tr><td><code>d 50</code></td><td>run the ring at 50% duty (negative reverses, 0 stops)</td></tr><tr><td><code>rr 23.5</code></td><td>enter the ring speed counted by hand, to calibrate rpm per % duty</td></tr><tr><td><code>j 10</code></td><td>jog the carriage 10&nbsp;mm</td></tr><tr><td><code>z</code>, <code>lim 80</code></td><td>zero the carriage and set the soft limit</td></tr><tr><td><code>rev 1</code></td><td>turn the stepper exactly one turn, to check the screw lead</td></tr><tr><td><code>fpr 0.4</code></td><td>feed per ring turn in mm</td></tr><tr><td><code>cut 60 62</code></td><td>cutting pass: ring at 62% duty, then feed 60&nbsp;mm at <var>fpr</var> &times; ring speed</td></tr><tr><td><code>s</code></td><td>stop everything</td></tr></tbody></table></div>
+  <p>Before the first run on hardware the sketch was compiled against stub headers and simulated on a PC. A simulated 10&nbsp;mm cut took 71&nbsp;s, as expected from the feed and ring settings.</p>
+</section>
+<section>
+  <h2>Next</h2>
+  <p>The next version moves to the full-machine supervisor in Section&nbsp;5: encoder feedback on the ring, limit switches on the carriage, and vise control with current-limited grip.</p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="electronics.html"><span class="pl">Previous</span>Electronics</a><a class="next" href="analysis.html"><span class="pl">Next</span>Cutting analysis</a></nav>
 </main>

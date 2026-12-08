@@ -24,18 +24,24 @@
 <main id="main">
 <p class="crumb"><a href="index.html#contents">Contents</a></p>
 <h1 class="sec"><span class="secno">1</span>The problem</h1>
-<p class="tbd lede">Introduction to come.</p>
+<p class="lede">Splicing or terminating a medium-voltage cable starts with taking the insulation off, and line crews still do that with a knife or a hand-held stripper. The APLP is meant to do it on its own once it is clamped to the cable.</p>
 <section>
   <h2>Background</h2>
-  <p class="tbd">Text to come.</p>
+  <p>Before a power cable can be spliced or terminated, a length of its insulation has to come off down to a set thickness. On cross-linked polyethylene (XLPE) cable this is slow, hand-powered work, and the remaining wall varies with the person holding the tool. General Dynamics Mission Systems (GDMS) sponsored this project to find out whether a small machine can do the job by itself: clamp onto a cable, remove a measured layer over a set length, and come off again.</p>
+  <p>The project is Project&nbsp;#1 of the ME&nbsp;473 senior design course at the City College of New York. It runs over two semesters. Fall 2026 covers the concept, the analysis and a bench prototype that proves the core motion; spring 2027 covers the full machine.</p>
 </section>
 <section>
   <h2>Requirements</h2>
-  <div class="tablewrap"><table class="ph-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Requirement</th><th scope="col">Note</th></tr></thead><tbody><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr><tr><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr></tbody></table></div>
+  <p>The statement of work (SOW, Rev&nbsp;002) sets the numbers below. GDMS ranks the trade-offs as size first, then weight, then power, and expects a microcontroller, mostly off-the-shelf parts, 3D-printed structure, finite-element analysis of the peeling forces and, for the final machine, a weatherized design.</p>
+  <div class="tablewrap"><table><caption>Table 1.1: Requirements from the statement of work.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Requirement</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Cable outside diameter</td><td>19&ndash;51&nbsp;mm (3/4&ndash;2&nbsp;in)</td><td>a 2.67&nbsp;:&nbsp;1 range, the hardest requirement</td></tr><tr><td>Insulation removed</td><td>up to 12.7&nbsp;mm (1/2&nbsp;in)</td><td>read as radial depth</td></tr><tr><td>Remaining-wall tolerance</td><td>&plusmn;0.127&nbsp;mm (5&nbsp;mil)</td><td>to be confirmed with the sponsor</td></tr><tr><td>Strip length</td><td>&ge;&nbsp;152.4&nbsp;mm (6&nbsp;in)</td><td></td></tr><tr><td>Envelope</td><td>6&nbsp;&times;&nbsp;6&nbsp;&times;&nbsp;12&nbsp;in</td><td>about 152&nbsp;&times;&nbsp;152&nbsp;&times;&nbsp;305&nbsp;mm</td></tr><tr><td>Mass</td><td>&le;&nbsp;20&nbsp;lb (9.07&nbsp;kg)</td><td></td></tr><tr><td>Power</td><td>&lt;&nbsp;500&nbsp;W at &le;&nbsp;50&nbsp;V&nbsp;DC</td><td></td></tr></tbody></table></div>
+  <p>The SOW lists four priorities in order: peel to a prescribed thickness with the machine started by hand, peel automatically, peel to a specified length, and close on the line automatically. In November GDMS added one more point: a uniform cut matters more than hitting the exact depth. Precision comes before accuracy.</p>
 </section>
 <section>
   <h2>Worst case</h2>
-  <p class="tbd">Text to come.</p>
+  <p>The worst case is a 2&nbsp;in cable with the full 1/2&nbsp;in taken off over 6&nbsp;in. That is a tube of insulation with an outer radius of 25.4&nbsp;mm, an inner radius of 12.7&nbsp;mm and a length of 152.4&nbsp;mm:</p>
+  <p class="eq"><var>V</var> = &pi;(25.4<sup>2</sup> &minus; 12.7<sup>2</sup>) &times; 152.4 &asymp; 231&thinsp;700&nbsp;mm<sup>3</sup><span class="eqno">(1)</span></p>
+  <p>About 232&nbsp;cm<sup>3</sup> of XLPE has to become chips inside a box barely wider than the cable is long. At a specific cutting energy of 100&nbsp;N/mm<sup>2</sup> that volume costs about 23&nbsp;kJ, whatever tool removes it. The energy figure turned out to set the cycle time more than any mechanism did (Section&nbsp;8).</p>
+  <p class="eq"><var>E</var> = <var>k</var><sub>c</sub><var>V</var> = 100 &times; 231&thinsp;700 &asymp; 23.2&nbsp;kJ<span class="eqno">(2)</span></p>
 </section>
 <nav class="pager" aria-label="Sections"><a class="prev" href="index.html"><span class="pl">Back to</span>Contents</a><a class="next" href="machine.html"><span class="pl">Next</span>The machine</a></nav>
 </main>
