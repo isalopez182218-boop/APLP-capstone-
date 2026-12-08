@@ -468,3 +468,9 @@ dialog#lightbox form { text-align: right; margin-bottom: .5rem; }
 @media (min-width: 1100px) { .studies .tablewrap.wide { margin-left: -7rem; margin-right: -7rem; } }
 .matrix { min-width: 40rem; }
 .gantt { min-width: 50rem; }
+
+/* Build photos */
+.ph-grid figure.photo img { aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); border: 1px solid var(--hair); }
+.ph-grid figure.photo.tall img { aspect-ratio: 3 / 4; }
+@media (min-width: 640px) { .ph-grid figure.photo.span { grid-column: 1 / -1; } .ph-grid figure.photo.span img { aspect-ratio: 3 / 2; object-position: 50% 65%; } }
+dialog#lightbox button { font: inherit; background: none; border: 1px solid var(--ink); padding: .2rem .7rem; cursor: pointer; }
