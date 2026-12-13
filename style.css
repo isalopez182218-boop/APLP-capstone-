@@ -477,3 +477,5 @@ dialog#lightbox button { font: inherit; background: none; border: 1px solid var(
 @media (max-width: 560px) { .eq { white-space: normal; padding: 0 2.25rem 0 0; } }
 .svgwrap { overflow-x: auto; }
 figure.narrow img { max-height: 30rem; object-fit: contain; }
+.figrow img[src*="assets/photos/"] { aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--hair); }
+.figrow figure.tall img[src*="assets/photos/"] { aspect-ratio: 3 / 4; }
