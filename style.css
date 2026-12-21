@@ -187,6 +187,7 @@ sup { line-height: 0; }
 /* Figures */
 figure { margin: 2rem 0; }
 figure img { display: block; width: 100%; height: auto; }
+figure video { display: block; width: 100%; height: auto; background: #000; border: 1px solid var(--hair); }
 figcaption { font-size: .9375rem; line-height: 1.4; margin-top: .6rem; text-align: center; text-wrap: pretty; }
 .fig { font-weight: 700; }
 
